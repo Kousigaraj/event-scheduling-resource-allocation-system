@@ -3,8 +3,6 @@
 ## Overview
 This is a Flask-based web application that allows organizations to schedule events and manage shared resources such as rooms, instructors, and equipment. The system ensures that resources are not double-booked during overlapping time periods and provides a resource utilization report based on a selected date range.
 
-This project is developed as part of a Flask hiring assignment to demonstrate backend development, database handling, and conflict detection logic.
-
 ---
 
 ## Features
@@ -37,6 +35,14 @@ event-scheduling-resource-allocation-system/
 ├── .env
 ├── requirements.txt
 ├── README.md
+│
+├── screenshots/
+│   ├── dashboard.png
+│   ├── events.png
+│   ├── resources.png
+│   ├── allocate.png
+│   ├── conflict.png
+│   └── report.png
 │
 ├── templates/
 │   ├── dashboard.html
@@ -137,6 +143,8 @@ The dashboard provides:
 ---
 
 ## Demo Video
+
+https://drive.google.com/file/d/1B1STo3ZN-rAxB4ST7m19JEj4nc5HOd1D/view?usp=sharing
 
 ---
 
