@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% set active_page = 'events_page' %}
+{% block title %} Report {% endblock %}
+{% block content %}
+    <div class="p-5">
+        <div style="margin-left: 280px;">
+             {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+            {% endif %}
+            {% endwith %}
+            <h3>Edit Event</h3>
+            <form method="post">
+                <label for="title" class="form-label">Title</label>
+                <input type="text" value="{{event.title}}" class="form-control mb-3" id="title" name="title" required>
+
+                <label for="start-time" class="form-label">Start Time</label>
+                <input type="datetime-local" value="{{event.start_time}}" class="form-control mb-3" id="start-time" name="start-time" required>
+
+                <label for="end-time" class="form-label">End Time</label>
+                <input type="datetime-local" value="{{event.end_time}}" class="form-control mb-3" id="end-time" name="end-time" required>
+
+                <label for="description" class="form-label">Description</label>
+                <textarea class="form-control mb-4" id="description" name="description" rows="3">{{event.description}}</textarea>
+
+                <div>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <a href="/events" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}

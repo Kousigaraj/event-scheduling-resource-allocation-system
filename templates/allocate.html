@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% set active_page = 'allocate_page' %}
+{% block title %} Allocate {% endblock %}
+{% block content %}
+    <div class="p-5">
+        <div style="margin-left: 280px;">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+            {% endif %}
+            {% endwith %}
+            <h3>Allocate Resources to Event</h3>
+               <form method="post">
+                    <label for="event-id" class="form-label mt-2">Event</label>
+                    <select class="form-select mb-4" aria-label="event-id" id="event-id" name="event-id" required>
+                        {% for event in events%}
+                            <option value="{{event.event_id}}">{{event.title}} - {{event.start_time}} to {{event.end_time}}</option>
+                        {% endfor %}
+                    </select>
+
+                    <label for="resource-ids" class="form-label">Resources (hold ctrl/cmd to select)</label>
+                    <select class="form-select p-3" multiple aria-label="resource-ids" id="resource-ids" name="resource-ids[]" required>
+                        {% for resource in resources %}
+                            <option value="{{resource.resource_id}}">{{resource.resource_name}} ({{resource.resource_type}})</option>
+                        {% endfor %}
+                    </select>
+
+                    <button type="submit" class="btn btn-success mt-4">Allocate</button>
+               </form>
+        </div>
+    </div>
+{% endblock %}
