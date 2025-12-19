@@ -171,7 +171,7 @@ pip install -r requirements.txt
 #### 4. Configure Environment Variables
 
 Create a .env file:
-```bash
+```env
 DATABASE_URI=your_database_uri
 SECRET_KEY=your_secret_key
 ```
